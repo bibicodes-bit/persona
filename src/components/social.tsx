@@ -8,7 +8,7 @@ import { ago, short, usd } from "@/lib/format";
 import type { DiscoverWallet } from "@/lib/analysis/discover";
 import type { FeedItem } from "@/lib/analysis/activity";
 
-export function SectionHeader({ eyebrow, title, href, linkLabel = "See all", sub }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; sub?: string }) {
+export function SectionHeader({ eyebrow, title, href, linkLabel = "See all", sub }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; sub?: React.ReactNode }) {
   return (
     <div className="flex items-end justify-between gap-4 mb-4">
       <div>

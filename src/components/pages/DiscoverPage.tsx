@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Crosshair, Repeat, Gem, Flame, Newspaper, Layers, Hand, Bot, GitCompare, Coins, RefreshCw, CircleQuestionMark } from "lucide-react";
+import { GitCompare, Coins, RefreshCw, CircleQuestionMark } from "lucide-react";
+import PersonalityGallery from "../PersonalityGallery";
 import Attribution from "../Attribution";
 import Avatar from "../Avatar";
 import { SectionHeader, SkeletonCards, WalletCard } from "../social";
@@ -10,16 +11,6 @@ import { useAnalysis } from "@/lib/client/useAnalysis";
 import type { DiscoverData } from "@/lib/analysis/discover";
 import { ago, pct, price, short, usd } from "@/lib/format";
 
-const ARCHETYPES = [
-  { name: "THE SNIPER", desc: "Gets in within hours of launch.", icon: Crosshair },
-  { name: "THE FLIPPER", desc: "In and out, many times a day.", icon: Repeat },
-  { name: "DIAMOND HANDS", desc: "Holds for days or weeks.", icon: Gem },
-  { name: "THE DEGEN", desc: "Lives in thin, high-risk tokens.", icon: Flame },
-  { name: "THE NARRATIVE CHASER", desc: "Hops between trending coins.", icon: Newspaper },
-  { name: "THE ACCUMULATOR", desc: "Builds positions buy by buy.", icon: Layers },
-  { name: "THE PAPER HANDS", desc: "Exits quickly.", icon: Hand },
-  { name: "THE BOT", desc: "Trades at machine speed.", icon: Bot },
-];
 
 export default function DiscoverPage() {
   const { data: d, error, retry } = useAnalysis<DiscoverData>("/api/discover");
@@ -50,12 +41,12 @@ export default function DiscoverPage() {
       ) : (
         <>
           <section className="mt-12">
-            <SectionHeader eyebrow="Ranked by 24h volume" title="Trending wallets" sub={d ? `From ${d.scannedTrades} large trades across ${d.tokens.slice(0, 8).length} trending tokens · updated ${ago(d.generatedAt)}` : undefined} />
+            <SectionHeader eyebrow="Ranked by 24h volume" title="Trending wallets" href="/discover/wallets" sub={d ? `From ${d.scannedTrades} large trades across ${d.tokens.slice(0, 8).length} trending tokens · updated ${ago(d.generatedAt)}` : undefined} />
             {!d ? (
               <SkeletonCards n={6} h="h-56" />
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {d.trendingWallets.map((w, i) => (
+                {d.trendingWallets.slice(0, 10).map((w, i) => (
                   <WalletCard key={w.address} w={w} rank={i + 1} />
                 ))}
               </div>
@@ -63,14 +54,14 @@ export default function DiscoverPage() {
           </section>
 
           <section className="mt-12">
-            <SectionHeader eyebrow="Cross-token activity" title="Interesting wallets" sub="Wallets making large trades in several different trending tokens at once." />
+            <SectionHeader eyebrow="Cross-token activity" title="Interesting wallets" href="/discover/interesting" sub="Wallets making large trades in several different trending tokens at once." />
             {!d ? (
               <SkeletonCards n={3} h="h-56" />
             ) : d.interestingWallets.length === 0 ? (
               <p className="text-sm text-faint">No wallet traded more than one trending token in size in the last 24 hours.</p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {d.interestingWallets.map((w) => (
+                {d.interestingWallets.slice(0, 10).map((w) => (
                   <WalletCard key={w.address} w={w} reason={`Large trades in ${w.tokens.length} trending tokens.`} />
                 ))}
               </div>
@@ -97,9 +88,9 @@ export default function DiscoverPage() {
               </div>
             </div>
             <div>
-              <SectionHeader eyebrow="Right now" title="Trending tokens" />
+              <SectionHeader eyebrow="Right now" title="Trending tokens" href="/discover/tokens" />
               <div className="card divide-y divide-line/70">
-                {(d?.tokens ?? []).map((t) => (
+                {(d?.tokens ?? []).slice(0, 10).map((t) => (
                   <Link key={t.address} href={`/token/${t.address}`} className="flex items-center gap-3 p-3.5 hover:bg-surface-2/60 first:rounded-t-3xl last:rounded-b-3xl">
                     <Avatar address={t.address} size={32} kind="token" />
                     <div className="min-w-0 flex-1">
@@ -119,18 +110,7 @@ export default function DiscoverPage() {
         </>
       )}
 
-      <section className="mt-12">
-        <SectionHeader eyebrow="Archetypes" title="Wallet personalities" sub="PERSONA assigns a personality only when a wallet's real trades support it." />
-        <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4">
-          {ARCHETYPES.map((p) => (
-            <div key={p.name} className="card p-4 shrink-0 w-44 sm:w-auto">
-              <p.icon className="size-5 text-accent" />
-              <p className="font-display text-xl mt-3 leading-tight">{p.name.replace("THE ", "The ").toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase())}</p>
-              <p className="text-xs text-muted mt-1">{p.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <PersonalityGallery className="mt-12" />
 
       <div className="mt-8 flex items-center justify-between gap-4">
         <Attribution />

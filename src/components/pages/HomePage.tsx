@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { Bell, Star, ArrowRight } from "lucide-react";
-import SmartSearch from "../SmartSearch";
 import Recents from "../Recents";
+import PersonalityGallery from "../PersonalityGallery";
 import Attribution from "../Attribution";
 import Avatar from "../Avatar";
 import { EmptyState, FeedCard, SectionHeader, SkeletonCards, WalletCard } from "../social";
@@ -39,7 +39,8 @@ export default function HomePage() {
       {/* Hero */}
       <section className="pt-12 sm:pt-20 pb-10 fade-up">
         <p className="eyebrow flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-accent pulse-dot" /> Solana wallet intelligence
+          <span className="size-1.5 rounded-full bg-accent pulse-dot" />
+          {disc ? `Live · ${disc.scannedTrades.toLocaleString("en-US")} big trades in 24h` : "Live on Solana"}
         </p>
         <h1 className="font-display text-[56px] sm:text-[64px] leading-[0.92] sm:leading-[0.95] mt-4 tracking-tight">
           The people
@@ -47,10 +48,10 @@ export default function HomePage() {
           behind the <em className="text-accent">trades.</em>
         </h1>
         <p className="mt-5 text-muted text-lg max-w-xl">Discover wallets worth watching and understand the behaviour behind every move.</p>
-        <div className="mt-8 max-w-2xl">
-          <SmartSearch />
-        </div>
       </section>
+
+      {/* Wallet personalities */}
+      <PersonalityGallery checkLink />
 
 
       {/* Watchlist + alerts */}
@@ -94,7 +95,7 @@ export default function HomePage() {
 
       {/* Trending wallets */}
       <section className="mt-14">
-        <SectionHeader eyebrow="Discover" title="Trending wallets" href="/discover" sub="Wallets moving the most money through the tokens trending on Solana right now (last 24h)." />
+        <SectionHeader eyebrow="Discover" title="Trending wallets" href="/discover/wallets" sub="Wallets moving the most money through the tokens trending on Solana right now (last 24h)." />
         {discErr ? (
           <p className="text-sm text-faint">Live discovery is unavailable right now: {discErr}</p>
         ) : !disc ? (
@@ -127,7 +128,7 @@ export default function HomePage() {
           )}
         </div>
         <div>
-          <SectionHeader eyebrow="Market" title="Trending tokens" />
+          <SectionHeader eyebrow="Market" title="Trending tokens" href="/discover/tokens" />
           <div className="card divide-y divide-line/70">
             {(disc?.tokens ?? []).slice(0, 7).map((t) => (
               <Link key={t.address} href={`/token/${t.address}`} className="flex items-center gap-3 p-3.5 hover:bg-surface-2/60 first:rounded-t-3xl last:rounded-b-3xl">

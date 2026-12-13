@@ -479,9 +479,14 @@ export async function getMarketSample(): Promise<PoolInfo[]> {
   });
 }
 
-export async function getTrendingPools(): Promise<PoolInfo[]> {
-  const j = await cgTry<Obj>(`/onchain/networks/${NETWORK}/trending_pools`, { page: 1, duration: "24h", include: "base_token" }, 600);
-  return j ? arr(j.data).map(parsePool) : [];
+/** Trending Solana pools, 20 per page. Pages are fetched in parallel and kept in order. */
+export async function getTrendingPools(pages = 1): Promise<PoolInfo[]> {
+  const results = await Promise.all(
+    Array.from({ length: pages }, (_, i) =>
+      cgTry<Obj>(`/onchain/networks/${NETWORK}/trending_pools`, { page: i + 1, duration: "24h", include: "base_token" }, 600),
+    ),
+  );
+  return results.flatMap((j) => (j ? arr(j.data).map(parsePool) : []));
 }
 
 export { cgGet };

@@ -40,6 +40,9 @@ export type DiscoverData = {
   scannedTrades: number;
 };
 
+/** Longest list a "See all" page shows. */
+export const LIST_MAX = 50;
+
 const sym = (p: PoolInfo) => p.name?.split(" / ")[0]?.trim() || null;
 
 const memo = globalThis as unknown as { __discover?: { at: number; p: Promise<DiscoverData> } };
@@ -53,7 +56,7 @@ export function getDiscover(): Promise<DiscoverData> {
 }
 
 async function build(): Promise<DiscoverData> {
-  const pools = await getTrendingPools();
+  const pools = await getTrendingPools(3); // up to 60 pools, enough for 50 distinct tokens
   const seen = new Set<string>();
   const top = pools.filter((p) => {
     const a = p.baseTokenAddress;
@@ -100,12 +103,12 @@ async function build(): Promise<DiscoverData> {
     tokens: [...tokenSet.entries()].map(([address, symbol]) => ({ address, symbol })),
     highFrequency: w.trades >= 60,
   }));
-  const trendingWallets = [...all].sort((a, b) => b.volumeUsd - a.volumeUsd).slice(0, 10);
+  const trendingWallets = [...all].sort((a, b) => b.volumeUsd - a.volumeUsd).slice(0, LIST_MAX);
   const trendingSet = new Set(trendingWallets.map((w) => w.address));
   const interestingWallets = all
     .filter((w) => w.tokens.length >= 2 && !trendingSet.has(w.address))
     .sort((a, b) => b.tokens.length - a.tokens.length || b.volumeUsd - a.volumeUsd)
-    .slice(0, 10);
+    .slice(0, LIST_MAX);
 
   notable.sort((a, b) => (b.usd ?? 0) - (a.usd ?? 0));
   const recentCut = Date.now() - 3 * 3_600_000;
@@ -113,7 +116,7 @@ async function build(): Promise<DiscoverData> {
 
   return {
     generatedAt: new Date().toISOString(),
-    tokens: top.slice(0, 10).map((p) => ({
+    tokens: top.slice(0, LIST_MAX).map((p) => ({
       address: p.baseTokenAddress!,
       symbol: sym(p),
       name: sym(p),
