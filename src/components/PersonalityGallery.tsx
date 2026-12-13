@@ -105,6 +105,9 @@ export default function PersonalityGallery({ className = "", checkLink = false }
       <SectionHeader
         eyebrow="Archetypes"
         title="Wallet personalities"
+        href={checkLink ? "/wallet" : undefined}
+        linkLabel="Check a wallet"
+        linkMobileOnly
         sub={
           <>
             PERSONA assigns a personality only when a wallet&apos;s real trades support it.
@@ -125,9 +128,6 @@ export default function PersonalityGallery({ className = "", checkLink = false }
           <FlipCard key={p.name} p={p} />
         ))}
       </div>
-      <p className="text-[11px] text-faint mt-2 flex items-center gap-1.5">
-        <RotateCw className="size-3" /> Tap any card to flip it. Tips are general guidance, not financial advice.
-      </p>
     </section>
   );
 }

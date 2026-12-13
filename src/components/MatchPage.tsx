@@ -29,7 +29,7 @@ export default function MatchPage() {
       <div className="card glow p-4 sm:p-5 mt-8">
         <MatchForm key={`${wallet}-${token}`} initialWallet={wallet ?? ""} initialToken={token ?? ""} compact />
       </div>
-      <p className="text-xs text-faint text-center mt-4">
+      <p className="hidden sm:block text-xs text-faint text-center mt-4">
         PERSONA compares the token with the wallet&apos;s real buys from the last 90 days and back-tests the score on that wallet. It estimates behavioural
         similarity, not intent.
       </p>
@@ -58,7 +58,7 @@ export default function MatchPage() {
               </Link>
             ))}
           </div>
-          <p className="text-[11px] text-faint mt-2">Saved on this device. Tap one to run it again with fresh data.</p>
+          <p className="hidden sm:block text-[11px] text-faint mt-2">Saved on this device. Tap one to run it again with fresh data.</p>
         </section>
       )}
     </div>

@@ -65,7 +65,7 @@ export default function ActivityPage() {
           <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Refresh
         </button>
       </div>
-      <p className="text-sm text-muted mt-3">Real swaps from wallets you follow, large trades in tokens you watch, PERSONA insights, and the biggest moves in trending Solana tokens.</p>
+      <p className="hidden sm:block text-sm text-muted mt-3">Real swaps from wallets you follow, large trades in tokens you watch, PERSONA insights, and the biggest moves in trending Solana tokens.</p>
 
       <div className="sticky top-14 z-20 -mx-4 px-4 py-3 bg-bg/85 backdrop-blur-xl mt-4">
         <div className="flex gap-1 p-1 rounded-full bg-surface border border-line w-fit">
@@ -106,7 +106,8 @@ export default function ActivityPage() {
       )}
       {feed && (
         <p className="text-xs text-faint mt-6">
-          Updated {ago(feed.generatedAt)}. Following: last 7 days of swaps (10 per wallet) and 24h trades of $2K+ per token. Market: trades of $500+ on trending tokens.
+          Updated {ago(feed.generatedAt)}.
+          <span className="hidden sm:inline"> Following: last 7 days of swaps (10 per wallet) and 24h trades of $2K+ per token. Market: trades of $500+ on trending tokens.</span>
         </p>
       )}
       <div className="mt-4">

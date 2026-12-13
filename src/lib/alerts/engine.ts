@@ -154,7 +154,7 @@ async function checkWallet(w: Watch): Promise<Draft[]> {
     return [];
   }
   const st = w.state as unknown as WalletState;
-  const name = st.personalityName ? st.personalityName : `Wallet ${short(w.address)}`;
+  const name = w.nickname || st.personalityName || `Wallet ${short(w.address)}`;
   const out: Draft[] = [];
   const base = { kind: "wallet" as const, address: w.address, walletAddress: w.address };
 

@@ -18,7 +18,7 @@ export default function DiscoverPage() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <p className="eyebrow">Discover</p>
       <h1 className="font-display text-5xl sm:text-6xl leading-none mt-2">Find wallets worth watching.</h1>
-      <p className="text-muted mt-3 max-w-2xl">
+      <p className="hidden sm:block text-muted mt-3 max-w-2xl">
         Every wallet here was found in real trades of $500 or more on the tokens trending on Solana in the last 24 hours. Open any profile to see its full personality and track record.
       </p>
 

@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { Waves, ExternalLink, ShieldAlert, ThumbsUp, AlertTriangle, ListChecks, Activity, Droplets, Users, Share2, LineChart, Clock3, CircleQuestionMark } from "lucide-react";
+import { Waves, ExternalLink, ThumbsUp, AlertTriangle, ListChecks, Activity, Droplets, Users, Share2, LineChart, CircleQuestionMark } from "lucide-react";
 import type { TokenAnalysis } from "@/lib/types";
 import { useAnalysis } from "@/lib/client/useAnalysis";
 import { addRecent } from "@/lib/client/device";
 import { ago, duration, pct, price, usd, short, num } from "@/lib/format";
-import { Card, CopyAddress, ErrorBox, List, Loading, Note, Pill, Stat, TraitChip, verdictTone, toneText } from "../ui";
+import { DataNotes, Card, CopyAddress, ErrorBox, List, Loading, Pill, Stat, TraitChip, verdictTone, toneText } from "../ui";
 import WatchButton from "../WatchButton";
 import Avatar from "../Avatar";
 import PriceChart from "./PriceChart";
@@ -219,22 +219,9 @@ export default function TokenReport({ address }: { address: string }) {
         </ShareBox>
       </Card>
 
-      <div className="space-y-1.5">
-        {t.notes.map((n) => (
-          <Note key={n}>{n}</Note>
-        ))}
-        <Note>
-          <ShieldAlert className="inline size-3 mr-1" />
-          Security fields come from CoinGecko token info and may lag the chain.
-        </Note>
-        <Note>
-          <Clock3 className="inline size-3 mr-1" />
-          Generated {ago(t.generatedAt)}.
-        </Note>
-        <div className="pt-2">
-          <Attribution />
-        </div>
-      </div>
+      <DataNotes notes={[...t.notes, "Security fields come from CoinGecko token info and may lag the chain.", `Generated ${ago(t.generatedAt)}.`]}>
+        <Attribution />
+      </DataNotes>
     </div>
   );
 }

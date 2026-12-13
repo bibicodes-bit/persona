@@ -219,6 +219,15 @@ body {
   0%, 100% { opacity: 0.7; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.08); }
 }
+/* Home hero phone: notification slides in, then drifts */
+.hero-pop {
+  animation: heroPop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both, netFloat 6s ease-in-out 1.3s infinite;
+}
+@keyframes heroPop {
+  from { opacity: 0; transform: translate(-16px, 8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Personality card rhythm lines */
 .rhythm-draw {
   stroke-dasharray: 1200;
@@ -245,4 +254,5 @@ body {
   .net-flow, .net-float, .net-breathe, .pulse-dot, .fade-up { animation: none; }
   .rhythm-draw { animation: none; stroke-dashoffset: 0; }
   .rhythm-dot { display: none; }
+  .hero-pop { animation: none; }
 }

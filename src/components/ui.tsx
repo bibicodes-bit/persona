@@ -174,6 +174,27 @@ export function Note({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Data caveats folded behind one tap, so reports end with a single quiet line. */
+export function DataNotes({ notes, children }: { notes: React.ReactNode[]; children?: React.ReactNode }) {
+  return (
+    <div className="space-y-3">
+      <details className="group/notes rounded-2xl border border-line/70 px-4 py-3">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-xs text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+          <Info className="size-3.5" /> About this data
+          <span className="text-faint">({notes.length})</span>
+          <span className="ml-auto text-faint transition group-open/notes:rotate-180">⌄</span>
+        </summary>
+        <div className="mt-3 space-y-1.5">
+          {notes.map((n, i) => (
+            <Note key={i}>{n}</Note>
+          ))}
+        </div>
+      </details>
+      {children}
+    </div>
+  );
+}
+
 export function CopyAddress({ address, short = true }: { address: string; short?: boolean }) {
   const [ok, setOk] = useState(false);
   return (

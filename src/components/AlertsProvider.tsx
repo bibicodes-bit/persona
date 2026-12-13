@@ -22,6 +22,8 @@ type Ctx = {
   isWatched: (kind: "wallet" | "token", address: string) => boolean;
   watch: (kind: "wallet" | "token", address: string) => Promise<void>;
   unwatch: (address: string) => Promise<void>;
+  rename: (address: string, nickname: string) => Promise<void>;
+  nicknameFor: (address: string) => string | null;
   markRead: (ids?: string[]) => Promise<void>;
   clearAll: () => Promise<void>;
   updateSettings: (s: Partial<AlertSettings>) => Promise<void>;
@@ -117,6 +119,10 @@ export default function AlertsProvider({ children }: { children: React.ReactNode
       const r = await api<AlertsState>("/api/alerts/watch", { method: "POST", body: JSON.stringify({ kind, address }) });
       setState(r);
     },
+    rename: async (address, nickname) => {
+      setState(await api<AlertsState>("/api/alerts/watch", { method: "PATCH", body: JSON.stringify({ address, nickname }) }));
+    },
+    nicknameFor: (address) => state?.watches.find((w) => w.address === address)?.nickname ?? null,
     unwatch: async (address) => {
       setState(await api<AlertsState>(`/api/alerts/watch?address=${encodeURIComponent(address)}`, { method: "DELETE" }));
     },

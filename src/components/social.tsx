@@ -19,16 +19,16 @@ export function SectionTag({ label }: { label: string }) {
   );
 }
 
-export function SectionHeader({ eyebrow, title, href, linkLabel = "See all", sub }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; sub?: React.ReactNode }) {
+export function SectionHeader({ eyebrow, title, href, linkLabel = "See all", sub, linkMobileOnly = false }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; sub?: React.ReactNode; linkMobileOnly?: boolean }) {
   return (
     <div className="flex items-end justify-between gap-4 mb-4">
       <div>
         {eyebrow && <SectionTag label={eyebrow} />}
         <h2 className="font-display text-3xl sm:text-[34px] leading-none">{title}</h2>
-        {sub && <p className="text-sm text-muted mt-2">{sub}</p>}
+        {sub && <p className="hidden sm:block text-sm text-muted mt-2">{sub}</p>}
       </div>
       {href && (
-        <Link href={href} className="text-sm text-accent shrink-0 hover:underline">
+        <Link href={href} className={`text-sm text-accent shrink-0 hover:underline ${linkMobileOnly ? "sm:hidden" : ""}`}>
           {linkLabel}
         </Link>
       )}

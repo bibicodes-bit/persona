@@ -22,6 +22,32 @@ export async function POST(req: Request) {
   }
 }
 
+/** Rename a followed address. Body: { address, nickname }. An empty nickname clears it. */
+export async function PATCH(req: Request) {
+  const d = await deviceFrom(req);
+  if (d instanceof Response) return d;
+  const body = await req.json().catch(() => ({}));
+  const address = typeof body.address === "string" ? extractAddress(body.address) : null;
+  const w = address ? d.watches.find((x) => x.address === address) : null;
+  if (!w) return Response.json({ error: "Follow this address first, then you can name it." }, { status: 404 });
+  w.nickname = cleanNickname(body.nickname);
+  await saveDevice(d);
+  return Response.json(publicDevice(d));
+}
+
+/** Plain text only, single spaces, at most 32 characters. Empty means no nickname. */
+function cleanNickname(v: unknown): string | null {
+  if (typeof v !== "string") return null;
+  const text = Array.from(v)
+    .filter((ch) => ch >= " " && ch !== "\u007f" && ch !== "<" && ch !== ">")
+    .join("")
+    .split(/\s+/)
+    .join(" ")
+    .trim()
+    .slice(0, 32);
+  return text || null;
+}
+
 export async function DELETE(req: Request) {
   const d = await deviceFrom(req);
   if (d instanceof Response) return d;

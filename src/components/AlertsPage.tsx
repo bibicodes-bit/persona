@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Avatar from "./Avatar";
+import NicknameEditor from "./NicknameEditor";
 import { Bell, BellOff, CheckCheck, Eye, Loader2, RefreshCw, Settings2, Trash2, Wallet, Coins, ExternalLink, Info } from "lucide-react";
 import { useAlerts } from "./AlertsProvider";
 import { TOKEN_ALERT_TYPES, WALLET_ALERT_TYPES } from "@/lib/alerts/types";
@@ -45,13 +46,16 @@ export default function AlertsPage() {
           <RefreshCw className={`size-4 ${checking ? "animate-spin" : ""}`} /> Check now
         </button>
       </div>
-      <p className="text-sm text-muted mt-2 flex gap-2">
-        <Info className="size-4 shrink-0 mt-0.5" />
-        <span>
+      <details className="group/how mt-2 text-sm text-muted">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 hover:text-ink [&::-webkit-details-marker]:hidden">
+          <Info className="size-4" /> Checked every {state.monitor.inAppMinutes} min while PERSONA is open
+          <span className="text-faint transition group-open/how:rotate-180">⌄</span>
+        </summary>
+        <p className="mt-2">
           {state.monitor.description}
           {state.monitor.backgroundJob ? " A background check job is configured on this server." : " No background job is configured on this server, so alerts arrive while PERSONA is open."}
-        </span>
-      </p>
+        </p>
+      </details>
       {msg && <p className="text-xs text-faint mt-2">{msg}</p>}
 
       <div className="flex gap-1 mt-6 p-1 rounded-full bg-surface-2 border border-line w-fit">
@@ -138,12 +142,14 @@ export default function AlertsPage() {
               <div key={w.id} className="card p-4 flex items-center gap-3">
                 <Avatar address={w.address} size={40} kind={w.kind} />
                 <Link href={`/${w.kind}/${w.address}`} className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold truncate flex items-center gap-1.5">{w.kind === "wallet" ? <Wallet className="size-3.5 text-faint" /> : <Coins className="size-3.5 text-faint" />}{w.label ?? (w.kind === "wallet" ? "Wallet" : "Token")}</p>
+                  <p className="text-sm font-semibold truncate flex items-center gap-1.5">{w.kind === "wallet" ? <Wallet className="size-3.5 text-faint" /> : <Coins className="size-3.5 text-faint" />}<span className="truncate">{w.nickname ?? w.label ?? (w.kind === "wallet" ? "Wallet" : "Token")}</span>
+                    {w.nickname && w.label && <span className="text-xs font-normal text-faint truncate">· {w.label}</span>}</p>
                   <p className="text-xs text-faint font-mono truncate">{short(w.address, 6)}</p>
                   <p className="text-[11px] text-faint">
                     {w.lastError ? <span className="text-warn">Last check failed: {w.lastError}</span> : `Last checked ${ago(w.lastCheckedAt)}`}
                   </p>
                 </Link>
+                {w.kind === "wallet" && <NicknameEditor address={w.address} variant="inline" />}
                 <button onClick={() => unwatch(w.address)} className="h-9 px-3 rounded-full bg-surface-2 border border-line hover:bg-surface-3 text-xs flex items-center gap-1.5">
                   <BellOff className="size-3.5" /> Stop
                 </button>

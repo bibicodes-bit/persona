@@ -54,7 +54,7 @@ export async function buildFeed(d: Device): Promise<{ following: FeedItem[]; mar
         timestamp: new Date(l.ts).toISOString(),
         usd: l.usd,
         wallet: w.address,
-        walletLabel: w.label,
+        walletLabel: w.nickname || w.label,
         token: l.token,
         symbol,
         txHash: l.tx,

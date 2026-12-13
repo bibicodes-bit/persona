@@ -52,6 +52,7 @@ export type Watch = {
   kind: "wallet" | "token";
   address: string;
   label: string | null;
+  nickname?: string | null; // the user's own name for this address
   createdAt: string;
   lastCheckedAt: string | null;
   lastError: string | null;

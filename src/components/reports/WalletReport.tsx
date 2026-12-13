@@ -7,8 +7,9 @@ import type { WalletAnalysis } from "@/lib/types";
 import { useAnalysis } from "@/lib/client/useAnalysis";
 import { addRecent } from "@/lib/client/device";
 import { ago, dateOnly, duration, pct, usd } from "@/lib/format";
-import { Card, CopyAddress, ErrorBox, Loading, Note, Pill, Stat, TraitChip, verdictTone, toneText } from "../ui";
+import { DataNotes, Card, CopyAddress, ErrorBox, Loading, Note, Pill, Stat, TraitChip, verdictTone, toneText } from "../ui";
 import WatchButton from "../WatchButton";
+import NicknameEditor from "../NicknameEditor";
 import Avatar from "../Avatar";
 import Timeline from "./Timeline";
 import { ShareBox, WalletCard } from "../ShareCards";
@@ -73,8 +74,9 @@ export default function WalletReport({ address }: { address: string }) {
                 <span className="text-xs text-faint">· last swap {ago(o.lastTradeAt)}</span>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 sm:justify-end">
+            <div className="flex flex-col items-start sm:items-end gap-2">
               <WatchButton kind="wallet" address={w.address} />
+              <NicknameEditor address={w.address} />
             </div>
           </div>
 
@@ -238,15 +240,9 @@ export default function WalletReport({ address }: { address: string }) {
         </ShareBox>
       </Card>
 
-      <div className="space-y-1.5">
-        {w.notes.map((n) => (
-          <Note key={n}>{n}</Note>
-        ))}
-        <Note>Generated {ago(w.generatedAt)}. Data is cached for a few minutes.</Note>
-        <div className="pt-2">
-          <Attribution />
-        </div>
-      </div>
+      <DataNotes notes={[...w.notes, `Generated ${ago(w.generatedAt)}. Data is cached for a few minutes.`]}>
+        <Attribution />
+      </DataNotes>
     </div>
   );
 }

@@ -25,7 +25,7 @@ export default function DiscoverList({ kind }: { kind: ListKind }) {
       </Link>
       <p className="eyebrow mt-6">{meta.eyebrow}</p>
       <h1 className="font-display text-5xl leading-none mt-2">{meta.title}</h1>
-      <p className="text-muted mt-3 max-w-2xl">
+      <p className="hidden sm:block text-muted mt-3 max-w-2xl">
         {meta.sub}
         {d && count !== null && ` Showing ${count} · updated ${ago(d.generatedAt)}.`}
       </p>
