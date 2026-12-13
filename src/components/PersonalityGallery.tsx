@@ -115,7 +115,7 @@ export default function PersonalityGallery({ className = "", checkLink = false }
                 <Link href="/wallet" className="text-accent font-semibold hover:underline underline-offset-4">
                   Check wallet personality
                 </Link>{" "}
-                to know if they are worth copy trading.
+                to know if it&apos;s worth copy trading.
               </>
             )}
           </>
