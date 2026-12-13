@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* Theme palettes. Dark is the default; [data-theme="light"] switches the whole app. */
+:root {
+  --c-bg: #0f0f10;
+  --c-surface: #161617;
+  --c-surface-2: #1d1d1f;
+  --c-surface-3: #262628;
+  --c-line: #2a2a2d;
+  --c-ink: #f3f1ea;
+  --c-muted: #a3a19a;
+  --c-faint: #6f6e69;
+  --c-accent-text: #c8ff2e;
+  --c-good: #5ee08a;
+  --c-warn: #f5b340;
+  --c-bad: #ff5d5d;
+  --cover: radial-gradient(600px 200px at 20% 0%, rgba(200, 255, 46, 0.18), transparent 70%), linear-gradient(180deg, #1b1d16, #161617);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --c-bg: #f5f4ef;
+  --c-surface: #ffffff;
+  --c-surface-2: #f1f0ea;
+  --c-surface-3: #e5e3dc;
+  --c-line: #e3e1d9;
+  --c-ink: #151513;
+  --c-muted: #5d5c56;
+  --c-faint: #8c8a83;
+  --c-accent-text: #4f7a00;
+  --c-good: #16a34a;
+  --c-warn: #b45309;
+  --c-bad: #dc2626;
+  --cover: radial-gradient(600px 200px at 20% 0%, rgba(200, 255, 46, 0.45), transparent 70%), linear-gradient(180deg, #f3f9df, #ffffff);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-surface-3: var(--c-surface-3);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-accent: #c8ff2e;
+  --color-accent-2: #d4ff5c;
+  --color-accent-deep: #b4ec12;
+  --color-on-accent: #10130a;
+  --color-good: var(--c-good);
+  --color-warn: var(--c-warn);
+  --color-bad: var(--c-bad);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-serif);
+}
+
+html {
+  background: var(--c-bg);
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Lime is a fill colour. As text on light surfaces it switches to a readable olive. */
+@layer utilities {
+  [data-theme="light"] .text-accent,
+  [data-theme="light"] .\!text-accent,
+  [data-theme="light"] .hover\:text-accent:hover {
+    color: var(--c-accent-text) !important;
+  }
+}
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(90deg, #151513 0%, #4f7a00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme="light"] .glow {
+  box-shadow: 0 0 0 1px rgba(120, 160, 0, 0.12), 0 20px 50px -30px rgba(90, 130, 0, 0.35);
+}
+[data-theme="light"] .card {
+  box-shadow: 0 1px 2px rgba(20, 20, 10, 0.04);
+}
+[data-theme="light"] .wallet-adapter-modal-title,
+[data-theme="light"] .wallet-adapter-modal-list .wallet-adapter-button,
+[data-theme="light"] .wallet-adapter-modal-list-more {
+  color: var(--c-ink) !important;
+}
+
+.profile-cover {
+  background: var(--cover);
+}
+
+.font-display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-faint);
+  font-weight: 600;
+}
+
+::selection {
+  background: rgba(200, 255, 46, 0.35);
+  color: #fff;
+}
+
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-hover:hover {
+  border-color: rgba(200, 255, 46, 0.35);
+  transform: translateY(-1px);
+}
+
+.glow {
+  border-color: rgba(200, 255, 46, 0.28);
+  box-shadow: 0 0 0 1px rgba(200, 255, 46, 0.06), 0 20px 60px -30px rgba(200, 255, 46, 0.35);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #f3f1ea 0%, #e4ff9e 60%, #c8ff2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grain {
+  background-image: radial-gradient(800px 400px at 80% -10%, rgba(200, 255, 46, 0.08), transparent 70%);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.07) 50%, rgba(255, 255, 255, 0.025) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 255, 46, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 255, 46, 0); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Solana wallet adapter button overrides */
+.wallet-adapter-button {
+  height: 2.25rem !important;
+  border-radius: 999px !important;
+  font-size: 0.8125rem !important;
+  padding: 0 0.9rem !important;
+  font-family: inherit !important;
+  background: var(--c-surface-2) !important;
+  border: 1px solid var(--c-line) !important;
+  color: var(--c-ink) !important;
+}
+.wallet-adapter-button:not([disabled]):hover { background: var(--c-surface-3) !important; }
+.wallet-adapter-button-start-icon { width: 18px !important; height: 18px !important; margin-right: 6px !important; }
+.wallet-adapter-modal-wrapper { background: var(--c-surface) !important; border: 1px solid var(--c-line); border-radius: 1.5rem !important; }
+
+/* Welcome page network animation */
+.net-flow {
+  stroke-dasharray: 6 260;
+  animation: netFlow 3.2s linear infinite;
+}
+.net-flow-slow {
+  stroke-dasharray: 4 320;
+  animation-duration: 4.6s;
+}
+@keyframes netFlow {
+  from { stroke-dashoffset: 266; }
+  to { stroke-dashoffset: 0; }
+}
+.net-float {
+  animation: netFloat 6s ease-in-out infinite;
+}
+@keyframes netFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.net-breathe {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: netBreathe 4s ease-in-out infinite;
+}
+@keyframes netBreathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-flow, .net-float, .net-breathe, .pulse-dot, .fade-up { animation: none; }
+}
