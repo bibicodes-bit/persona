@@ -105,9 +105,6 @@ export default function PersonalityGallery({ className = "", checkLink = false }
       <SectionHeader
         eyebrow="Archetypes"
         title="Wallet personalities"
-        href={checkLink ? "/wallet" : undefined}
-        linkLabel="Check a wallet"
-        linkMobileOnly
         subOnMobile={checkLink}
         sub={
           <>
