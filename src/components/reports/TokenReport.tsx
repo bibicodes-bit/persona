@@ -56,7 +56,7 @@ export default function TokenReport({ address }: { address: string }) {
             <span className={`text-sm font-semibold ${(t.priceChange.h24 ?? 0) >= 0 ? "text-good" : "text-bad"}`}>{pct(t.priceChange.h24, { sign: true })} 24h</span>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-[1fr_260px] mt-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_260px] mt-5">
             <div>
               <p className="eyebrow">Token personality</p>
               <p className="font-display text-3xl sm:text-4xl leading-none mt-1">{t.personality ? t.personality.name.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase()) : "No clear pattern"}</p>
@@ -85,7 +85,7 @@ export default function TokenReport({ address }: { address: string }) {
         </div>
       </section>
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <Card title="What looks good" icon={<ThumbsUp className="size-4" />}>
           <List items={t.good} tone="good" empty="Nothing stands out as clearly positive." />
         </Card>
@@ -114,7 +114,7 @@ export default function TokenReport({ address }: { address: string }) {
         </div>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card title="Price, last 7 days" icon={<LineChart className="size-4" />}>
           <PriceChart data={t.chart} />
         </Card>
@@ -173,7 +173,7 @@ export default function TokenReport({ address }: { address: string }) {
         <p className="text-xs text-faint mt-3">Trades of $1,000 or more in the last 24 hours. Tap a wallet to see its persona.</p>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card title="Personality signals" icon={<Users className="size-4" />}>
           {t.personality ? (
             <div className="space-y-2.5">

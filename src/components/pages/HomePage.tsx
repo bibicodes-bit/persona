@@ -11,12 +11,15 @@ import { useAlerts } from "../AlertsProvider";
 import { useAnalysis } from "@/lib/client/useAnalysis";
 import type { DiscoverData } from "@/lib/analysis/discover";
 import type { FeedItem } from "@/lib/analysis/activity";
-import { ago, pct, price, short } from "@/lib/format";
+import { ago, pct, price, short, usd } from "@/lib/format";
+import WatchButton from "../WatchButton";
 
 export default function HomePage() {
   const { data: disc, error: discErr } = useAnalysis<DiscoverData>("/api/discover");
   const { state } = useAlerts();
   const watches = state?.watches ?? [];
+  // Suggest a first wallet to follow: the busiest trader on trending tokens that does not look automated.
+  const suggestion = disc?.trendingWallets.find((w) => !w.highFrequency) ?? null;
   const alerts = (state?.notifications ?? []).slice(0, 3);
   const notable: FeedItem[] = (disc?.notable ?? []).slice(0, 5).map((t, i) => ({
     id: `${t.txHash}-${t.token}-${i}`,
@@ -55,11 +58,33 @@ export default function HomePage() {
 
 
       {/* Watchlist + alerts */}
-      <section className="mt-12 grid gap-6 lg:grid-cols-2">
+      <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div>
           <SectionHeader eyebrow="Yours" title="Your watchlist" href="/watchlist" linkLabel="Manage" />
           {watches.length === 0 ? (
-            <EmptyState icon={<Star className="size-5" />} title="Follow your first wallet" body="Open any wallet or token and press Follow. PERSONA keeps an eye on it for you." action={<Link href="/discover" className="h-10 px-4 rounded-full bg-accent text-on-accent text-sm font-semibold inline-flex items-center gap-1.5">Discover wallets <ArrowRight className="size-4" /></Link>} />
+            <EmptyState icon={<Star className="size-5" />} title="Follow your first wallet" body="Open any wallet or token and press Follow. PERSONA keeps an eye on it for you." action={
+                <div className="w-full max-w-sm space-y-3">
+                  {suggestion && (
+                    <div className="rounded-2xl border border-accent/30 bg-accent/[0.06] p-3 text-left">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-accent">Try this one</p>
+                      <div className="flex items-center gap-3 mt-2">
+                        <Link href={`/wallet/${suggestion.address}`} className="flex items-center gap-3 min-w-0 flex-1">
+                          <Avatar address={suggestion.address} size={38} />
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold truncate">{short(suggestion.address, 5)}</p>
+                            <p className="text-xs text-muted truncate">Most active on trending tokens · {usd(suggestion.volumeUsd)} today</p>
+                          </div>
+                        </Link>
+                        <WatchButton kind="wallet" address={suggestion.address} compact />
+                      </div>
+                    </div>
+                  )}
+                  <Link href="/discover" className="h-10 px-4 rounded-full bg-surface-2 border border-line hover:border-accent/50 text-sm font-semibold inline-flex items-center gap-1.5">
+                    Browse more wallets <ArrowRight className="size-4" />
+                  </Link>
+                </div>
+              }
+            />
           ) : (
             <div className="card divide-y divide-line/70">
               {watches.slice(0, 5).map((w) => (
@@ -101,7 +126,7 @@ export default function HomePage() {
         ) : !disc ? (
           <SkeletonCards n={3} h="h-56" />
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {disc.trendingWallets.slice(0, 3).map((w, i) => (
               <WalletCard key={w.address} w={w} rank={i + 1} />
             ))}
@@ -110,7 +135,7 @@ export default function HomePage() {
       </section>
 
       {/* Notable activity + trending tokens */}
-      <section className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+      <section className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <SectionHeader eyebrow="Live" title="Notable moves" href="/activity" sub="The biggest recent trades in trending tokens." />
           {!disc ? (

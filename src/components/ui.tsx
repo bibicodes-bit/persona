@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertTriangle, Copy, Check, ExternalLink, Info, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Trait } from "@/lib/types";
+import { explain } from "@/lib/glossary";
 
 export type Tone = "good" | "warn" | "bad" | "accent" | "neutral";
 
@@ -41,10 +42,36 @@ export function Card({ children, className = "", title, icon, action }: { childr
   );
 }
 
+/** A small "?" that explains a term in plain English on hover, focus or tap. */
+export function Hint({ text, label }: { text: string; label: string }) {
+  return (
+    <span className="relative inline-flex group/hint normal-case tracking-normal">
+      <button
+        type="button"
+        aria-label={`What is ${label}?`}
+        className="size-4 rounded-full border border-accent/40 text-accent text-[10px] font-bold leading-none grid place-items-center hover:bg-accent/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+      >
+        ?
+      </button>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl border border-line bg-surface px-3 py-2 text-xs leading-relaxed text-ink shadow-xl hidden fade-up group-hover/hint:block group-focus-within/hint:block z-30"
+      >
+        <span className="block font-semibold text-accent mb-0.5">{label}</span>
+        {text}
+      </span>
+    </span>
+  );
+}
+
 export function Stat({ label, value, sub, tone }: { label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: Tone }) {
+  const meaning = explain(label);
   return (
     <div className="rounded-2xl bg-surface-2/70 border border-line/70 px-3.5 py-3 min-w-0">
-      <p className="text-[11px] uppercase tracking-wider text-faint truncate">{label}</p>
+      <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-faint">
+        <span className="truncate">{label}</span>
+        {meaning && <Hint text={meaning} label={label} />}
+      </p>
       <p className={`mt-1 text-lg font-semibold truncate ${tone ? toneText[tone] : ""}`}>{value}</p>
       {sub && <p className="text-[11px] text-faint mt-0.5 truncate">{sub}</p>}
     </div>

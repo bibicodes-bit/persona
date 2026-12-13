@@ -45,7 +45,7 @@ export default function DiscoverPage() {
             {!d ? (
               <SkeletonCards n={6} h="h-56" />
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {d.trendingWallets.slice(0, 10).map((w, i) => (
                   <WalletCard key={w.address} w={w} rank={i + 1} />
                 ))}
@@ -60,7 +60,7 @@ export default function DiscoverPage() {
             ) : d.interestingWallets.length === 0 ? (
               <p className="text-sm text-faint">No wallet traded more than one trending token in size in the last 24 hours.</p>
             ) : (
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {d.interestingWallets.slice(0, 10).map((w) => (
                   <WalletCard key={w.address} w={w} reason={`Large trades in ${w.tokens.length} trending tokens.`} />
                 ))}
@@ -68,7 +68,7 @@ export default function DiscoverPage() {
             )}
           </section>
 
-          <section className="mt-12 grid gap-6 lg:grid-cols-2">
+          <section className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <div>
               <SectionHeader eyebrow="Biggest recent trades" title="Notable moves" href="/activity?tab=market" />
               <div className="card divide-y divide-line/70">

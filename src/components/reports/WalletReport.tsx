@@ -114,7 +114,7 @@ export default function WalletReport({ address }: { address: string }) {
             <p className={`font-display text-3xl leading-none ${toneText[vt]}`}>{title(w.verdict.label)}</p>
             <p className="text-sm text-muted mt-3 leading-relaxed">{w.verdict.reason}</p>
           </div>
-          <div className="flex-1 grid gap-2 sm:grid-cols-2">
+          <div className="flex-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {w.verdict.points.map((p) => (
               <div key={p.label} className="rounded-2xl bg-surface-2/70 border border-line/70 px-3.5 py-3">
                 <p className="text-[11px] uppercase tracking-wider text-faint">{p.label}</p>
@@ -126,7 +126,7 @@ export default function WalletReport({ address }: { address: string }) {
         <p className="text-xs text-faint mt-4">Following a wallet never guarantees profits. Past behaviour can change at any time.</p>
       </Card>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card title="Trading style" icon={<Fingerprint className="size-4" />}>
           <div className="grid grid-cols-2 gap-2 mb-4">
             <Stat label="Typical hold" value={duration(m.medianHoldHours)} sub="before first sell" />
@@ -178,7 +178,7 @@ export default function WalletReport({ address }: { address: string }) {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card title="Recent buys and sells" icon={<History className="size-4" />}>
           {w.recent.length ? (
             <ul className="divide-y divide-line/60 -my-1">

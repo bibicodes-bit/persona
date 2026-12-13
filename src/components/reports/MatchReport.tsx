@@ -57,7 +57,7 @@ export default function MatchReport({ wallet, token }: { wallet: string; token: 
       <section className="card glow p-5 sm:p-7 relative overflow-hidden">
         <div className="absolute left-1/2 -translate-x-1/2 -top-24 size-72 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
         <p className="relative text-center eyebrow !text-accent">Will this wallet buy this token?</p>
-        <div className="relative grid gap-4 md:grid-cols-[1fr_auto_1fr] items-center mt-5">
+        <div className="relative grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto_1fr] items-center mt-5">
           <Link href={`/wallet/${m.wallet.address}`} className="rounded-2xl bg-surface-2/70 border border-line p-4 hover:border-accent/50 transition">
             <p className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-faint">
               <Wallet className="size-3.5" /> Wallet
@@ -117,7 +117,7 @@ export default function MatchReport({ wallet, token }: { wallet: string; token: 
         </div>
       </section>
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <Card title="Why it might buy" icon={<ThumbsUp className="size-4" />}>
           <List items={m.whyBuy} tone="good" empty="No strong signals pointing towards a buy." />
         </Card>
@@ -141,7 +141,7 @@ export default function MatchReport({ wallet, token }: { wallet: string; token: 
       </div>
 
       {(m.biggestMismatch || m.mainRisk) && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {m.biggestMismatch && (
             <Card title="Biggest mismatch" icon={<Gauge className="size-4" />}>
               <p className="text-sm">{m.biggestMismatch}</p>

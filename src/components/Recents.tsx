@@ -48,7 +48,7 @@ export default function Recents() {
   const wallets = items.filter((i) => i.kind === "wallet").slice(0, 5);
   const tokens = items.filter((i) => i.kind === "token").slice(0, 5);
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <Col title="Recently analyzed wallets" list={wallets} icon={<Wallet className="size-4 text-accent" />} />
       <Col title="Recently analyzed tokens" list={tokens} icon={<Coins className="size-4 text-accent" />} />
     </div>

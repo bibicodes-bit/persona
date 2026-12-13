@@ -8,11 +8,22 @@ import { ago, short, usd } from "@/lib/format";
 import type { DiscoverWallet } from "@/lib/analysis/discover";
 import type { FeedItem } from "@/lib/analysis/activity";
 
+/** Small lime tag above a section heading. "Live" gets a pulsing dot; everything else a diamond marker. */
+export function SectionTag({ label }: { label: string }) {
+  const live = label.toLowerCase() === "live";
+  return (
+    <span className="inline-flex items-center gap-2 mb-3 rounded-full border border-accent/30 bg-accent/10 pl-2.5 pr-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent">
+      {live ? <span className="size-1.5 rounded-full bg-accent pulse-dot" /> : <span className="size-1.5 rotate-45 bg-accent" />}
+      {label}
+    </span>
+  );
+}
+
 export function SectionHeader({ eyebrow, title, href, linkLabel = "See all", sub }: { eyebrow?: string; title: string; href?: string; linkLabel?: string; sub?: React.ReactNode }) {
   return (
     <div className="flex items-end justify-between gap-4 mb-4">
       <div>
-        {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
+        {eyebrow && <SectionTag label={eyebrow} />}
         <h2 className="font-display text-3xl sm:text-[34px] leading-none">{title}</h2>
         {sub && <p className="text-sm text-muted mt-2">{sub}</p>}
       </div>
@@ -144,14 +155,14 @@ export function EmptyState({ icon, title, body, action }: { icon: React.ReactNod
       <div className="size-12 rounded-2xl bg-surface-2 grid place-items-center text-accent">{icon}</div>
       <p className="font-display text-2xl mt-4">{title}</p>
       <p className="text-sm text-muted mt-1 max-w-sm">{body}</p>
-      {action && <div className="mt-4">{action}</div>}
+      {action && <div className="mt-4 w-full min-w-0 flex justify-center">{action}</div>}
     </div>
   );
 }
 
 export function SkeletonCards({ n = 3, h = "h-40" }: { n?: number; h?: string }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: n }).map((_, i) => (
         <div key={i} className={`${h} rounded-3xl shimmer`} />
       ))}

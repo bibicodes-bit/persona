@@ -72,7 +72,7 @@ export default function CompareReport({ a, b }: { a: string; b: string }) {
         </p>
       </Card>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card title="What they have in common" icon={<Users2 className="size-4" />}>
           <List items={[...c.common.habits]} tone="accent" empty="No clear shared habits." />
           {c.common.tokens.length > 0 && (
