@@ -2,6 +2,8 @@
 
 **The people behind the trades.**
 
+**Live app:** https://persona-bibi.vercel.app
+
 PERSONA is a social discovery network for Solana wallet intelligence. Discover wallets worth watching, understand the behaviour behind every move, and follow the activity that matters. Paste a wallet and PERSONA tells you what kind of trader it is and whether it's worth following. Paste a token and you get a plain-English risk read. Paste both and PERSONA tells you **how likely that wallet is to buy that token**, and explains why.
 
 > Every wallet has a personality. Every token has a personality. PERSONA tells you whether they match.
