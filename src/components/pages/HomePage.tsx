@@ -41,7 +41,7 @@ export default function HomePage() {
         <p className="eyebrow flex items-center gap-2">
           <span className="size-1.5 rounded-full bg-accent pulse-dot" /> Solana wallet intelligence
         </p>
-        <h1 className="font-display text-[56px] sm:text-[88px] leading-[0.92] mt-4 tracking-tight">
+        <h1 className="font-display text-[56px] sm:text-[64px] leading-[0.92] sm:leading-[0.95] mt-4 tracking-tight">
           The people
           <br />
           behind the <em className="text-accent">trades.</em>
