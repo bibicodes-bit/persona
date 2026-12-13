@@ -108,6 +108,7 @@ export default function PersonalityGallery({ className = "", checkLink = false }
         href={checkLink ? "/wallet" : undefined}
         linkLabel="Check a wallet"
         linkMobileOnly
+        subOnMobile={checkLink}
         sub={
           <>
             PERSONA assigns a personality only when a wallet&apos;s real trades support it.
