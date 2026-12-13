@@ -4,11 +4,15 @@
 
 **Live app:** https://persona-bibi.vercel.app
 
+**Demo video (under 3 min):** _link coming soon_ · script in [docs/DEMO.md](docs/DEMO.md)
+
 PERSONA is a social discovery network for Solana wallet intelligence. Discover wallets worth watching, understand the behaviour behind every move, and follow the activity that matters. Paste a wallet and PERSONA tells you what kind of trader it is and whether it's worth following. Paste a token and you get a plain-English risk read. Paste both and PERSONA tells you **how likely that wallet is to buy that token**, and explains why.
 
 > Every wallet has a personality. Every token has a personality. PERSONA tells you whether they match.
 
 Built for the **CoinGecko Solana Long Tail Hackathon** (Consumer Apps track). All analysis runs on live data from the CoinGecko API (onchain / GeckoTerminal endpoints) for the `solana` network.
+
+**New project.** PERSONA is not an existing product: everything in this repo was built from scratch during the hackathon, in December 2026.
 
 | Home | Discover |
 | --- | --- |
