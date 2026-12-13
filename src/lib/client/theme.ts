@@ -24,5 +24,5 @@ function subscribe(cb: () => void) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, read, () => "dark");
+  return useSyncExternalStore(subscribe, read, () => "light");
 }

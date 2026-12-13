@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Theme palettes. Dark is the default; [data-theme="light"] switches the whole app. */
+/* Theme palettes. Light is the default (set on <html>); [data-theme="dark"] or no attribute uses the dark palette. */
 :root {
   --c-bg: #0f0f10;
   --c-surface: #161617;
