@@ -107,18 +107,19 @@ export default function PersonalityGallery({ className = "", checkLink = false }
         title="Wallet personalities"
         subOnMobile={checkLink}
         sub={
-          <>
-            PERSONA assigns a personality only when a wallet&apos;s real trades support it.
-            {checkLink && (
-              <>
-                {" "}
-                <Link href="/wallet" className="text-accent font-semibold hover:underline underline-offset-4">
-                  Check wallet personality
-                </Link>{" "}
-                to know if it&apos;s worth copy trading.
-              </>
-            )}
-          </>
+          checkLink ? (
+            <>
+              <Link href="/wallet" className="text-accent font-semibold hover:underline underline-offset-4">
+                Check wallet personality
+              </Link>{" "}
+              to know if it&apos;s worth copy trading.
+              <span className="block mt-1 text-xs text-faint">
+                (PERSONA assigns a personality only when a wallet&apos;s real trades support it.)
+              </span>
+            </>
+          ) : (
+            "PERSONA assigns a personality only when a wallet's real trades support it."
+          )
         }
       />
       <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4">
