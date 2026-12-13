@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Bell, Star, ArrowRight } from "lucide-react";
 import SmartSearch from "../SmartSearch";
-import MatchForm from "../MatchForm";
 import Recents from "../Recents";
 import Attribution from "../Attribution";
 import Avatar from "../Avatar";
@@ -53,17 +52,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PERSONA Predict */}
-      <section className="card glow p-5 sm:p-7 grain">
-        <div className="flex items-center gap-2">
-          <p className="eyebrow !text-accent">PERSONA Predict</p>
-        </div>
-        <h2 className="font-display text-4xl sm:text-5xl mt-2 leading-none">Will this wallet buy this token?</h2>
-        <p className="text-muted text-sm mt-3 max-w-2xl">Paste a wallet. Paste a token. PERSONA compares the token with everything that wallet bought in the last 90 days and tells you how likely it is to buy, and why.</p>
-        <div className="mt-5">
-          <MatchForm />
-        </div>
-      </section>
 
       {/* Watchlist + alerts */}
       <section className="mt-12 grid gap-6 lg:grid-cols-2">

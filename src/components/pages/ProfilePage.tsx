@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { UserRound, Star, Bell, Coins, LogOut, PlayCircle, Palette } from "lucide-react";
+import { UserRound, Star, Bell, Coins, LogOut, PlayCircle, Palette, Wallet } from "lucide-react";
+import { setSavedMe, useSavedMe } from "@/lib/client/local";
 import { ThemeSwitch } from "../ThemeToggle";
 import WalletReport from "../reports/WalletReport";
 import { useAlerts } from "../AlertsProvider";
@@ -15,15 +16,9 @@ const isAddr = (s: string) => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s.trim());
 export default function ProfilePage() {
   const { publicKey } = useWallet();
   const { state } = useAlerts();
-  const [saved, setSaved] = useState<string | null>(null);
+  const saved = useSavedMe();
   const [input, setInput] = useState("");
   const [err, setErr] = useState<string | null>(null);
-
-  useEffect(() => {
-    // Restore the address the user chose as "me" on this device.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSaved(localStorage.getItem("persona:me"));
-  }, []);
 
   const me = publicKey?.toBase58() ?? saved;
   const following = state?.watches.filter((w) => w.kind === "wallet").length ?? 0;
@@ -54,6 +49,16 @@ export default function ProfilePage() {
         <div className="card p-5 mt-3 max-w-xl divide-y divide-line/70">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <div className="flex items-center gap-3">
+              <Wallet className="size-4 text-accent" />
+              <div>
+                <p className="text-sm font-semibold">Solana wallet</p>
+                <p className="text-xs text-muted">Optional. Read-only, never asks you to sign.</p>
+              </div>
+            </div>
+            <WalletButton />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+            <div className="flex items-center gap-3">
               <Palette className="size-4 text-accent" />
               <div>
                 <p className="text-sm font-semibold">Appearance</p>
@@ -78,17 +83,13 @@ export default function ProfilePage() {
         {!me && (
           <div className="card glow p-6 mt-6 max-w-xl">
             <p className="font-display text-3xl leading-tight">See your own wallet the way others see it.</p>
-            <p className="text-sm text-muted mt-2">Connect a Solana wallet (read-only, no signature) or paste your address. PERSONA works without connecting.</p>
-            <div className="mt-4">
-              <WalletButton />
-            </div>
+            <p className="text-sm text-muted mt-2">Connect your Solana wallet above, or paste your address here. PERSONA works without connecting.</p>
             <form
               className="flex gap-2 mt-4"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!isAddr(input)) return setErr("That does not look like a Solana wallet address.");
-                localStorage.setItem("persona:me", input.trim());
-                setSaved(input.trim());
+                setSavedMe(input.trim());
               }}
             >
               <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Or paste your wallet address" spellCheck={false} className="flex-1 min-w-0 h-11 rounded-full bg-surface-2 border border-line px-4 text-sm font-mono outline-none focus:border-accent/60 placeholder:font-sans placeholder:text-faint" />
@@ -100,8 +101,7 @@ export default function ProfilePage() {
         {me && !publicKey && (
           <button
             onClick={() => {
-              localStorage.removeItem("persona:me");
-              setSaved(null);
+              setSavedMe(null);
             }}
             className="mt-4 text-xs text-muted hover:text-ink inline-flex items-center gap-1"
           >

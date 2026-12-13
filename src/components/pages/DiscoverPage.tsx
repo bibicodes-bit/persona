@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Crosshair, Repeat, Gem, Flame, Newspaper, Layers, Hand, Bot, GitCompare, Coins, RefreshCw, CircleQuestionMark } from "lucide-react";
-import SmartSearch from "../SmartSearch";
 import Attribution from "../Attribution";
 import Avatar from "../Avatar";
 import { SectionHeader, SkeletonCards, WalletCard } from "../social";
@@ -31,9 +30,6 @@ export default function DiscoverPage() {
       <p className="text-muted mt-3 max-w-2xl">
         Every wallet here was found in real trades of $500 or more on the tokens trending on Solana in the last 24 hours. Open any profile to see its full personality and track record.
       </p>
-      <div className="mt-6 max-w-2xl">
-        <SmartSearch />
-      </div>
 
       <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
         {[

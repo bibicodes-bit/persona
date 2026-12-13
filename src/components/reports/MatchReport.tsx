@@ -6,6 +6,7 @@ import { ThumbsUp, ThumbsDown, Compass, Gauge, Share2, Info, AlertTriangle, Hist
 import type { MatchResult, TokenAnalysis, WalletAnalysis } from "@/lib/types";
 import { useAnalysis } from "@/lib/client/useAnalysis";
 import { addRecent } from "@/lib/client/device";
+import { addRecentPrediction } from "@/lib/client/local";
 import { dateOnly, short, usd } from "@/lib/format";
 import { Card, ErrorBox, List, Loading, Pill, ScoreRing, verdictTone, toneText } from "../ui";
 import { MatchCard, ShareBox } from "../ShareCards";
@@ -22,7 +23,16 @@ export default function MatchReport({ wallet, token }: { wallet: string; token: 
   useEffect(() => {
     if (!data) return;
     addRecent({ kind: "wallet", address: data.wallet.address, label: data.wallet.personality?.name ?? null, sub: data.wallet.verdict.label });
-    addRecent({ kind: "token", address: data.token.address, label: data.token.symbol ? `$${data.token.symbol}` : data.token.name, sub: data.token.personality?.name ?? data.token.risk.label });
+    addRecent({ kind: "token", address: data.token.address, label: data.token.symbol ? `${data.token.symbol}` : data.token.name, sub: data.token.personality?.name ?? data.token.risk.label });
+    addRecentPrediction({
+      wallet: data.match.wallet.address,
+      token: data.match.token.address,
+      walletLabel: data.match.wallet.personality?.name ?? null,
+      tokenLabel: data.match.token.symbol ? `$${data.match.token.symbol}` : data.match.token.name,
+      verdict: data.match.verdict,
+      pct: data.match.probability ?? data.match.matchScore,
+      pctKind: data.match.probability !== null ? "likelihood" : data.match.matchScore !== null ? "match" : null,
+    });
   }, [data]);
 
   if (error)
